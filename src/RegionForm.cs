@@ -98,6 +98,8 @@ namespace QuickSnap
         private Shape _selectedShape;  // 选择工具下选中的标注
         private bool _menuOpen;
         private DateTime _menuClosedAt = DateTime.MinValue;
+        private const int HotkeyEsc = 0xB0E5;   // ESC 退出截图（全局热键，选区未开始时也能生效）
+        private bool _escHotkey;
         private string _fontName = "微软雅黑";
         private float _fontSize = 20;
 
@@ -126,8 +128,45 @@ namespace QuickSnap
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
+            UpdateEscHotkey();
             UpdateDetectRect(PointToClient(Cursor.Position));
             Invalidate();
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            UnregisterEscHotkey();
+            base.OnHandleDestroyed(e);
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == Native.WM_HOTKEY && m.WParam.ToInt32() == HotkeyEsc)
+            {
+                try { BeginInvoke((Action)Close); } catch { }
+                return;
+            }
+            base.WndProc(ref m);
+        }
+
+        // 未选中区域（十字光标）时遮罩可能拿不到键盘焦点，用全局 ESC 保证随时可退出截图；
+        // 选中后窗口已获得焦点，改由 OnKeyDown 处理，避免抢走文字输入/菜单的 ESC
+        private void UpdateEscHotkey()
+        {
+            bool need = _phase != Phase.Selected && IsHandleCreated;
+            if (need && !_escHotkey)
+            {
+                try { _escHotkey = Native.RegisterHotKey(Handle, HotkeyEsc, 0, (uint)Keys.Escape); }
+                catch { _escHotkey = false; }
+            }
+            else if (!need) UnregisterEscHotkey();
+        }
+
+        private void UnregisterEscHotkey()
+        {
+            if (!_escHotkey) return;
+            try { Native.UnregisterHotKey(Handle, HotkeyEsc); } catch { }
+            _escHotkey = false;
         }
 
         // ---------------- capture helpers ----------------
@@ -341,6 +380,7 @@ namespace QuickSnap
                 if (_phase != Phase.Detect)
                 {
                     _phase = Phase.Detect;
+                    UpdateEscHotkey();
                     _selRect = Rectangle.Empty;
                     _shapes.Clear(); _redo.Clear();
                     UpdateUndoButtons();
@@ -390,6 +430,7 @@ namespace QuickSnap
                 UpdateUndoButtons();
             }
             _phase = Phase.Selecting;
+            UpdateEscHotkey();
             _dragStart = pt; _dragEnd = pt;
             _selRect = Rectangle.Empty;
             HideToolbar();
@@ -409,10 +450,11 @@ namespace QuickSnap
                 {
                     if (_detectRect.Width > 0 && _detectRect.Height > 0)
                         _selRect = _detectRect;
-                    else { _phase = Phase.Detect; _selRect = Rectangle.Empty; Invalidate(); return; }
+                    else { _phase = Phase.Detect; UpdateEscHotkey(); _selRect = Rectangle.Empty; Invalidate(); return; }
                 }
                 else _selRect = r;
                 _phase = Phase.Selected;
+                UpdateEscHotkey();
                 ShowToolbar();
                 Invalidate();
             }
