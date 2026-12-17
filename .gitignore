@@ -20,6 +20,13 @@
 *.pvk
 *.snk
 
+# 已从仓库移除的文档（仅保留本地，不再上传）
+/办公工具扩展设计文档.md
+/QuickSnap办公工具扩展详细设计说明书.docx
+/设计评审报告.md
+/QuickSnap设计评审报告.docx
+/QuickSnap用户手册.pdf
+
 # 系统文件
 Thumbs.db
 desktop.ini
