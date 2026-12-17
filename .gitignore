@@ -1,0 +1,34 @@
+# 构建产物（由 build.cmd 生成，可随时重新编译）
+/genicon.exe
+/obj/
+/bin/
+*.pdb
+*.ilk
+*.exp
+
+# 浏览器/测试临时截图
+/.screenshots/
+
+# 临时文件
+*.tmp
+*.log
+*.bak
+~$*
+
+# 代码签名证书与密钥（避免泄露）
+*.pfx
+*.pvk
+*.snk
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器与 IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs

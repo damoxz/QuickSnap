@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickSnap 用户手册</title>
+<style>
+:root{
+  --green:#00c95c;
+  --green-deep:#00a84c;
+  --green-soft:#e9fbf1;
+  --ink:#17211c;
+  --muted:#5f6f67;
+  --line:#e4ebe7;
+  --bg:#f4f8f6;
+  --card:#ffffff;
+  --dark:#232826;
+  --dark-2:#1b201e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.75;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* ---------- 顶部导航 ---------- */
+header.top{
+  position:sticky;top:0;z-index:30;
+  background:rgba(244,248,246,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:20px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;white-space:nowrap}
+.logo{
+  width:27px;height:27px;border-radius:8px;
+  background:linear-gradient(135deg,#00d660,#00a84c);
+  display:grid;place-items:center;color:#04240f;
+  font-size:13px;font-weight:800;
+}
+nav.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{
+  color:#43544b;text-decoration:none;font-size:13.5px;
+  padding:6px 9px;border-radius:8px;white-space:nowrap;
+}
+nav.links a:hover{background:var(--green-soft);color:#007a3d}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  margin:26px 0 10px;padding:40px 38px;
+  border-radius:22px;
+  background:radial-gradient(130% 150% at 88% 0%,#0d5c38 0%,#122a20 46%,#101614 100%);
+  color:#fff;
+}
+.hero::after{
+  content:"";position:absolute;right:-90px;top:-110px;
+  width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,214,96,.30),transparent 66%);
+  pointer-events:none;
+}
+.hero .kicker{
+  display:inline-block;font-size:12.5px;letter-spacing:.08em;
+  color:#8fe6b6;border:1px solid rgba(0,214,96,.35);
+  background:rgba(0,214,96,.08);
+  padding:3px 10px;border-radius:999px;margin-bottom:14px;
+}
+.hero h1{margin:0 0 10px;font-size:33px;line-height:1.3;letter-spacing:.5px}
+.hero p.lead{margin:0;color:#bfe9d2;font-size:15.5px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;color:#dff5e8;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+  padding:5px 11px;border-radius:999px;
+}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--green);flex:0 0 auto}
+.chip.off i{background:#ffc554}
+.hero-meta{
+  margin:20px 0 0;font-size:12.5px;color:#9cc9b0;
+  letter-spacing:.02em;
+}
+
+/* ---------- 卡片与标题 ---------- */
+section.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:28px 30px;
+  margin:18px 0;
+  box-shadow:0 1px 2px rgba(16,40,28,.04);
+  scroll-margin-top:74px;
+}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.num{
+  flex:0 0 auto;width:35px;height:35px;border-radius:10px;
+  background:var(--green-soft);color:#00984a;
+  display:grid;place-items:center;font-weight:800;font-size:15px;
+}
+h2{font-size:21px;margin:0;line-height:1.4}
+.sec-head p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+h3{font-size:15.5px;margin:22px 0 8px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+
+/* ---------- 步骤 ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.step{
+  position:relative;border:1px solid var(--line);border-radius:14px;
+  padding:16px 15px 15px;background:#fbfdfc;
+}
+.step .n{
+  display:inline-grid;place-items:center;
+  width:23px;height:23px;border-radius:50%;
+  background:var(--green);color:#05301a;
+  font-size:12.5px;font-weight:800;margin-bottom:8px;
+}
+.step b{display:block;font-size:14.5px;margin-bottom:3px}
+.step span{color:var(--muted);font-size:13.5px}
+
+/* ---------- 表格 ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th{
+  text-align:left;background:#f6faf8;color:#3d5147;
+  font-weight:600;font-size:13px;
+}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td{color:#2c3a33}
+kbd{
+  display:inline-block;
+  font-family:"Microsoft YaHei",Consolas,monospace;
+  font-size:12px;line-height:1.5;
+  padding:1px 7px;border-radius:5px;
+  background:#eef3f0;border:1px solid #dbe5df;
+  border-bottom-width:2px;color:#233a2e;white-space:nowrap;
+}
+
+/* ---------- 提示条 ---------- */
+.note{
+  display:flex;gap:10px;
+  border-left:3px solid var(--green);
+  background:#f3fbf6;color:#254634;
+  padding:11px 14px;border-radius:0 10px 10px 0;
+  font-size:13.5px;margin:14px 0;
+}
+.note b{white-space:nowrap}
+.note.warn{border-color:#f0a020;background:#fff9ee;color:#6b4a12}
+.note.info{border-color:#3d9bff;background:#f2f8ff;color:#1d4468}
+
+/* ---------- 工具栏示意 ---------- */
+.mock{
+  margin:16px 0 6px;padding:16px 18px 14px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#2b302e,#1e2321);
+  box-shadow:inset 0 0 0 1px #3a413e;
+}
+.mock-label{color:#93a49b;font-size:11.5px;letter-spacing:.05em;margin:0 0 8px}
+.tb{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tb .sep{width:1px;height:26px;background:#4a5250;margin:0 6px}
+.tbbtn{
+  width:37px;height:37px;border-radius:9px;
+  display:grid;place-items:center;color:#d8e0dc;flex:0 0 auto;
+}
+.tbbtn.on{background:var(--green);color:#06301a;box-shadow:0 0 0 2px rgba(0,214,96,.22)}
+.tbbtn.ghost{opacity:.42}
+.tbbtn.primary{
+  width:auto;padding:0 13px;gap:5px;
+  background:var(--green);color:#06301a;
+  font-size:12.5px;font-weight:700;
+}
+.subbar{
+  margin-top:10px;padding-top:10px;border-top:1px dashed #414a47;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.dot{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px #2b302e,0 0 0 3px rgba(255,255,255,.18)}
+.dot.sel{box-shadow:0 0 0 2px #2b302e,0 0 0 3px var(--green)}
+.mini-chip{
+  color:#dfe8e3;border:1px solid #4a5250;border-radius:7px;
+  padding:2px 9px;font-size:12px;line-height:1.6;
+}
+.mini-sep{width:1px;height:20px;background:#4a5250;margin:0 4px}
+.mock-cap{color:#9fb0a8;font-size:12px;margin-top:11px;line-height:1.9}
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#icons{display:none}
+
+/* ---------- 工具说明卡 ---------- */
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.tool{
+  display:flex;gap:12px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:12px;
+  padding:12px 13px;background:#fbfdfc;
+}
+.tool .ico{
+  flex:0 0 auto;width:34px;height:34px;border-radius:9px;
+  background:var(--green-soft);color:#00984a;
+  display:grid;place-items:center;
+}
+.tool b{font-size:14px;display:block}
+.tool p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.65}
+
+/* ---------- 语言标签 ---------- */
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lang{
+  font-size:13px;color:#2b4838;background:#f2faf5;
+  border:1px solid #d9eee2;border-radius:999px;padding:3px 12px;
+}
+
+/* ---------- FAQ ---------- */
+details{
+  border:1px solid var(--line);border-radius:12px;
+  padding:0 14px;margin:9px 0;background:#fbfdfc;
+}
+summary{
+  cursor:pointer;padding:12px 0;font-weight:600;font-size:14.5px;
+  list-style:none;display:flex;gap:9px;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{
+  content:"?";
+  flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+  background:var(--green-soft);color:#00984a;
+  display:grid;place-items:center;font-size:12px;font-weight:800;
+}
+details[open] summary{color:#007a3d}
+details p{margin:-2px 0 13px 29px;color:var(--muted);font-size:13.5px}
+
+/* ---------- 页脚 ---------- */
+footer{
+  color:#7a8a82;font-size:12.5px;text-align:center;
+  padding:26px 20px 42px;line-height:2;
+}
+footer b{color:#557065}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:780px){
+  .steps{grid-template-columns:1fr}
+  .tools{grid-template-columns:1fr}
+  .hero{padding:28px 22px}
+  .hero h1{font-size:26px}
+  section.card{padding:22px 18px}
+  .num{width:31px;height:31px}
+  h2{font-size:19px}
+  .mock{padding:14px 12px}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  header.top{display:none}
+  body{background:#fff}
+  .hero{background:#123326 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section.card{box-shadow:none;break-inside:avoid;page-break-inside:avoid;margin:12px 0}
+  .mock{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details{break-inside:avoid}
+  footer{padding-bottom:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- 图标定义 -->
+<svg id="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-select" viewBox="0 0 24 24">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="2" stroke-dasharray="3 3"/>
+  </symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="1.5"/></symbol>
+  <symbol id="i-ellipse" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 19L19 5"/><path d="M11.5 5H19v7.5"/>
+  </symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24">
+    <path d="M4 20l3.2-1 10.6-10.6-2.2-2.2L5 16.8z"/><path d="M14.6 7.2l2.2 2.2"/><path d="M4 20l1.2-3.2"/>
+  </symbol>
+  <symbol id="i-highlight" viewBox="0 0 24 24">
+    <path d="M4.5 19.5h15" stroke-width="4.2" opacity=".45"/>
+    <path d="M7 13.8l6.8-9 4.2 3.1-6.8 9z"/>
+  </symbol>
+  <symbol id="i-mosaic" viewBox="0 0 24 24">
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1"/>
+    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1" opacity=".55"/>
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1" opacity=".55"/>
+    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>
+  </symbol>
+  <symbol id="i-text" viewBox="0 0 24 24">
+    <path d="M5 6h14M12 6v13M9 19h6"/>
+  </symbol>
+  <symbol id="i-step" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.2"/>
+    <text x="12" y="16.2" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Microsoft YaHei,sans-serif" fill="currentColor" stroke="none">1</text>
+  </symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24">
+    <path d="M9 6.5L4 11l5 4.5"/><path d="M4 11h9.2a6 6 0 0 1 6 6v.5"/>
+  </symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24">
+    <path d="M15 6.5L20 11l-5 4.5"/><path d="M20 11h-9.2a6 6 0 0 0-6 6v.5"/>
+  </symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24">
+    <rect x="6.5" y="3.5" width="11" height="17" rx="2"/>
+    <path d="M12 7.5v6.5"/><path d="M9.6 11.6L12 14l2.4-2.4"/>
+  </symbol>
+  <symbol id="i-ocr" viewBox="0 0 24 24">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/>
+    <path d="M7.5 16.5V9h3a2.2 2.2 0 0 1 0 4.4h-3"/><path d="M14 16.5l2-7.5 2 7.5M14.7 14h2.6"/>
+  </symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24">
+    <path d="M3.8 5.5h8.4M8 3.5v2c0 4.2-1.9 7-4.5 8.4"/>
+    <path d="M5 10.5c1.6 2.8 4 4.7 6.8 5.6"/>
+    <path d="M13.5 20l3.4-8.6L20.3 20M14.6 17.2h4.6"/>
+  </symbol>
+  <symbol id="i-cancel" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24">
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.8 0-.9-.6-1.4-.6-2.2 0-1 .8-1.8 1.9-1.8h1.4a4 4 0 0 0 4-4c0-4-4-7.2-8.5-7.2z"/>
+    <circle cx="8" cy="9" r="1.1" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="7.2" r="1.1" fill="currentColor" stroke="none"/>
+    <circle cx="16" cy="9.2" r="1.1" fill="currentColor" stroke="none"/>
+    <circle cx="7.5" cy="13.5" r="1.1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-width" viewBox="0 0 24 24">
+    <path d="M4 7h16" stroke-width="1.2"/><path d="M4 12h16" stroke-width="2.4"/><path d="M4 17.5h16" stroke-width="3.8"/>
+  </symbol>
+  <symbol id="i-font" viewBox="0 0 24 24">
+    <path d="M5.5 18.5L12 5l6.5 13.5M8.2 13.5h7.6"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap nav">
+    <div class="brand"><span class="logo">Q</span>QuickSnap 手册</div>
+    <nav class="links">
+      <a href="#start">30 秒上手</a>
+      <a href="#keys">快捷键</a>
+      <a href="#region">区域截图</a>
+      <a href="#tools">标注工具</a>
+      <a href="#ocr">识别与翻译</a>
+      <a href="#full">全屏截图</a>
+      <a href="#scroll">滚动长截图</a>
+      <a href="#picker">取色器</a>
+      <a href="#settings">设置</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="kicker">Windows 截图工具 · v1.0.0</span>
+    <h1>QuickSnap 用户手册</h1>
+    <p class="lead">免安装、单文件，截图、标注、文字识别、翻译、滚动长截图、屏幕取色一应俱全。看完这一页就能直接上手。</p>
+    <div class="chips">
+      <span class="chip"><i></i>双击即用，无需安装</span>
+      <span class="chip"><i></i>截图与识别全程离线</span>
+      <span class="chip off"><i></i>仅「翻译」需要联网</span>
+      <span class="chip"><i></i>快捷键可自定义</span>
+    </div>
+    <p class="hero-meta">开发者：大漠行者　·　发布日期：2026.12.13-南京大屠杀89周年</p>
+  </div>
+
+  <!-- 1. 30 秒上手 -->
+  <section class="card" id="start">
+    <div class="sec-head">
+      <div class="num">01</div>
+      <div>
+        <h2>30 秒上手</h2>
+        <p>第一次使用，只需记住三步。</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="n">1</span>
+        <b>启动程序</b>
+        <span>双击 QuickSnap.exe。程序会缩到右下角托盘，不占用桌面。</span>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <b>框选画面</b>
+        <span>按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>，拖动鼠标框出要截的区域。</span>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <b>标注并完成</b>
+        <span>用工具条加箭头、文字等，按 <kbd>Enter</kbd> 即复制并自动保存。</span>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>更顺手：</b>左键单击托盘图标 = 区域截图；右键单击托盘图标 = 打开菜单（各种截图、设置、退出）。
+    </div>
+  </section>
+
+  <!-- 2. 快捷键 -->
+  <section class="card" id="keys">
+    <div class="sec-head">
+      <div class="num">02</div>
+      <div>
+        <h2>快捷键速查</h2>
+        <p>四个功能各有一个全局快捷键，在任何窗口下都能直接按。</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th style="width:34%">快捷键</th><th>功能</th><th style="width:34%">说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td><td>区域截图</td><td>最常用，框选后标注</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>全屏截图</td><td>复制整屏，并按设置自动保存</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>滚动长截图</td><td>用于网页、文档、聊天记录</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>屏幕取色器</td><td>吸取颜色并复制 HEX 值</td></tr>
+        <tr><td>左键单击托盘图标</td><td>区域截图</td><td>与 Ctrl+Shift+A 相同</td></tr>
+        <tr><td>右键单击托盘图标</td><td>功能菜单</td><td>全部功能、设置、关于、退出</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>可改键：</b>四个快捷键都能在「设置」里换成自己习惯的组合（见第 10 节）。若提示注册失败，一般是与其他软件冲突，换一个组合即可。
+    </div>
+  </section>
+
+  <!-- 3. 区域截图 -->
+  <section class="card" id="region">
+    <div class="sec-head">
+      <div class="num">03</div>
+      <div>
+        <h2>区域截图</h2>
+        <p>按下快捷键后屏幕变暗，进入选区状态。</p>
+      </div>
+    </div>
+
+    <ol>
+      <li><b>选中窗口：</b>移动鼠标，光标下的窗口会自动高亮，单击即可选中整个窗口。</li>
+      <li><b>自由框选：</b>按住左键拖动，画出任意矩形；选好后可拖 8 个绿色控制点调整大小。</li>
+      <li><b>添加标注：</b>在选区下方的工具条中选择工具，直接在画面上画（详见下一节）。</li>
+      <li><b>完成：</b>按 <kbd>Enter</kbd> 或点绿色「完成」按钮，截图会复制到剪贴板并自动保存。</li>
+    </ol>
+
+    <h3>工具条长这样</h3>
+    <div class="mock">
+      <p class="mock-label">主工具条</p>
+      <div class="tb">
+        <span class="tbbtn on"><svg class="ic"><use href="#i-select"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-rect"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-ellipse"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-arrow"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-pen"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-highlight"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-mosaic"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-text"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-step"/></svg></span>
+        <span class="sep"></span>
+        <span class="tbbtn ghost"><svg class="ic"><use href="#i-undo"/></svg></span>
+        <span class="tbbtn ghost"><svg class="ic"><use href="#i-redo"/></svg></span>
+        <span class="sep"></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-scroll"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-ocr"/></svg></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-translate"/></svg></span>
+        <span class="sep"></span>
+        <span class="tbbtn"><svg class="ic"><use href="#i-cancel"/></svg></span>
+        <span class="tbbtn primary"><svg class="ic"><use href="#i-check"/></svg>完成</span>
+      </div>
+
+      <p class="mock-label" style="margin-top:14px">二级工具条（选中绘图 / 文字 / 序号工具后出现）</p>
+      <div class="subbar">
+        <span class="dot sel" style="background:#ff3c3c"></span>
+        <span class="dot" style="background:#ffba00"></span>
+        <span class="dot" style="background:#00d660"></span>
+        <span class="dot" style="background:#2d96ff"></span>
+        <span class="dot" style="background:#b060ff"></span>
+        <span class="dot" style="background:#ffffff"></span>
+        <span class="dot" style="background:#000000"></span>
+        <span class="tbbtn" style="width:30px;height:30px"><svg class="ic"><use href="#i-palette"/></svg></span>
+        <span class="mini-sep"></span>
+        <span class="tbbtn" style="width:30px;height:30px"><svg class="ic"><use href="#i-width"/></svg></span>
+        <span class="mini-chip">3</span>
+        <span class="mini-sep"></span>
+        <span class="tbbtn" style="width:30px;height:30px"><svg class="ic"><use href="#i-font"/></svg></span>
+        <span class="mini-chip">20</span>
+      </div>
+      <p class="mock-cap">
+        从左到右依次是：选择/移动 · 矩形 · 圆形 · 箭头 · 画笔 · 高亮笔 · 马赛克 · 文字 · 序号 ｜ 撤销 · 恢复 ｜ 滚动长截图 · 文字识别 · 翻译 ｜ 取消 · 完成。
+        绿色为当前选中，撤销/恢复在无操作时置灰。
+      </p>
+    </div>
+
+    <h3>选区状态下可用的按键</h3>
+    <table>
+      <thead><tr><th style="width:36%">按键</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Enter</kbd></td><td>完成：复制到剪贴板 + 自动保存，并关闭</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>另存为，可自选位置和格式（PNG / JPG / BMP）</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>撤销 / 恢复标注</td></tr>
+        <tr><td><kbd>Backspace</kbd> 或 <kbd>Delete</kbd></td><td>删除选中的标注；未选中时删除最后一个标注</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>取消截图</td></tr>
+        <tr><td>鼠标右键</td><td>先取消当前选区；再按一次退出截图</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 4. 标注工具 -->
+  <section class="card" id="tools">
+    <div class="sec-head">
+      <div class="num">04</div>
+      <div>
+        <h2>标注工具说明</h2>
+        <p>九个工具，覆盖圈重点、讲问题、打码、写说明等常见场景。</p>
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-select"/></svg></span>
+        <div><b>选择 / 移动</b><p>拖动已有标注调整位置，选中后按 Delete 删除；也可拖动选区整体移动。</p></div>
+      </div>
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-rect"/></svg></span>
+        <div><b>矩形</b><p>框出重点区域，适合圈界面、圈按钮、圈错误提示。</p></div>
+      </div>
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-ellipse"/></svg></span>
+        <div><b>圆形</b><p>椭圆形圈选，比矩形更柔和，适合圈局部细节。</p></div>
+      </div>
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-arrow"/></svg></span>
+        <div><b>箭头</b><p>实心三角箭头，细杆配实心头；头的大小随线条粗细自动缩放。</p></div>
+      </div>
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-pen"/></svg></span>
+        <div><b>画笔</b><p>自由手写线条，适合随手圈画、写简单批注。</p></div>
+      </div>
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-highlight"/></svg></span>
+        <div><b>高亮笔</b><p>半透明宽笔迹，像荧光笔一样划过重点，不遮挡原文。</p></div>
+      </div>
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-mosaic"/></svg></span>
+        <div><b>马赛克</b><p>涂抹后自动打码，适合遮挡头像、手机号、密码等信息。</p></div>
+      </div>
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-text"/></svg></span>
+        <div><b>文字</b><p>单击输入，透明背景；输入完成后可直接拖动。双击已有文字可再编辑，清空后确认即删除。</p></div>
+      </div>
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-step"/></svg></span>
+        <div><b>序号</b><p>单击依次放置 1、2、3…，适合写操作步骤；可用选择工具拖动位置。</p></div>
+      </div>
+      <div class="tool">
+        <span class="ico"><svg class="ic"><use href="#i-undo"/></svg></span>
+        <div><b>撤销 / 恢复</b><p>画错了随时回退；没有可撤销的操作时按钮会置灰。</p></div>
+      </div>
+    </div>
+
+    <h3>颜色、粗细与文字样式</h3>
+    <ul>
+      <li><b>颜色：</b>二级工具条提供 7 个常用色（红、橙、绿、蓝、紫、白、黑），点「调色盘」可自定义任意颜色。</li>
+      <li><b>粗细：</b>点击线条粗细按钮，在 1~10 中选择。</li>
+      <li><b>字体：</b>文字工具下点「Aa」打开系统字体对话框，可同时设置字体和字号；也可在字号下拉中选择 10~64。</li>
+    </ul>
+  </section>
+
+  <!-- 5. 文字识别与翻译 -->
+  <section class="card" id="ocr">
+    <div class="sec-head">
+      <div class="num">05</div>
+      <div>
+        <h2>文字识别与翻译</h2>
+        <p>框选带文字的画面，一键提取文字，或直接翻译。</p>
+      </div>
+    </div>
+
+    <h3>文字识别（离线）</h3>
+    <ol>
+      <li>框选包含文字的区域。</li>
+      <li>点击工具条上的「文字识别」按钮。</li>
+      <li>稍等片刻，识别结果会显示在独立窗口中；内容可直接编辑，点「复制」或按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 复制，按 <kbd>Esc</kbd> 关闭。</li>
+    </ol>
+    <div class="note">
+      <b>识别的是选区原图：</b>你画的箭头、马赛克等标注不会影响识别结果。小字或模糊文字识别效果差时，请把选区放大、截得清晰一些再试。
+    </div>
+    <div class="note warn">
+      <b>需要语言包：</b>识别使用 Windows 自带引擎。若提示缺少 OCR 语言包，请在「设置 → 时间和语言 → 语言」中为中文/英文添加「光学字符识别」可选功能。
+    </div>
+
+    <h3>翻译（需联网）</h3>
+    <ol>
+      <li>框选要翻译的文字区域，点击工具条上的「翻译」按钮。</li>
+      <li>程序先离线识别文字，再把文字发送到翻译服务；窗口上方显示原文，下方显示译文。</li>
+      <li>译文可直接编辑，点「复制」或按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 复制；按 <kbd>Esc</kbd> 关闭窗口。</li>
+    </ol>
+
+    <p><b>可选目标语言：</b></p>
+    <div class="langs">
+      <span class="lang">简体中文</span><span class="lang">繁体中文</span><span class="lang">英文</span>
+      <span class="lang">日文</span><span class="lang">韩文</span><span class="lang">法文</span>
+      <span class="lang">德文</span><span class="lang">西班牙文</span><span class="lang">俄文</span>
+    </div>
+
+    <ul>
+      <li>切换目标语言后会自动重新翻译。</li>
+      <li>程序会记住本次运行中上次选择的目标语言。</li>
+      <li>原文本身是中文、目标语言也选中文时，会自动改译为英文，避免原样返回。</li>
+      <li>断网或服务不可用时，底部状态栏会给出原因；恢复网络后点「重试」即可。</li>
+      <li>只发送识别出的文字，不上传图片。</li>
+    </ul>
+  </section>
+
+  <!-- 6. 全屏截图 -->
+  <section class="card" id="full">
+    <div class="sec-head">
+      <div class="num">06</div>
+      <div>
+        <h2>全屏截图</h2>
+        <p>按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>，立即把整个屏幕复制到剪贴板。</p>
+      </div>
+    </div>
+
+    <ul>
+      <li>若「自动保存」已开启（默认开启），会同时保存一张 PNG 到预设路径，并在托盘提示文件位置。</li>
+      <li>自动保存可在「设置」中关闭；关闭后只复制，不落盘。</li>
+      <li>文件名格式：<code>2026-12-11 18_30_45-窗口标题.png</code>，即「截图时间-当前窗口标题」。</li>
+      <li>窗口标题中的 <code>\ / : * ? " &lt; &gt; |</code> 等非法字符会替换为 <code>_</code>，过长会自动截断。</li>
+      <li>同一秒内重名时自动追加 <code>_1</code>、<code>_2</code> 区分，不会覆盖旧文件。</li>
+    </ul>
+  </section>
+
+  <!-- 7. 滚动长截图 -->
+  <section class="card" id="scroll">
+    <div class="sec-head">
+      <div class="num">07</div>
+      <div>
+        <h2>滚动长截图</h2>
+        <p>自动滚动、逐屏截取并拼接，把一屏放不下的内容完整保存成一张长图。</p>
+      </div>
+    </div>
+
+    <ol>
+      <li>按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>，框选需要滚动的区域（网页、文档、聊天窗口等）。</li>
+      <li>按 <kbd>Enter</kbd> 确认，程序会自动滚动鼠标滚轮并逐屏截取。</li>
+      <li>过程中会显示当前已截高度；按 <kbd>Esc</kbd> 或点「停止」可随时取消。</li>
+      <li>完成后自动保存为 PNG（保存到预设路径，不复制到剪贴板）。</li>
+    </ol>
+
+    <div class="note info">
+      <b>超长图自动分段：</b>总高度不超过 20000px 时保存为一个文件；超过时自动分成多个文件，文件名依次追加 <code>_01</code>、<code>_02</code>…，每段最大 20000px，避免超大图片打不开或占用过多内存。总高度上限 120000px。
+    </div>
+
+    <h3>提高成功率的几个要点</h3>
+    <ul>
+      <li>滚动期间保持目标窗口可见，不要把其他窗口盖在选区上。</li>
+      <li>选区尽量避开固定在页面上的悬浮按钮、置顶导航和滚动条，它们会干扰拼接判断。</li>
+      <li>等页面内容加载完成后再开始，图片、视频懒加载会导致画面高度变化。</li>
+      <li>区域截图工具条上的「滚动长截图」按钮也能直接用当前选区开始长截图。</li>
+    </ul>
+  </section>
+
+  <!-- 8. 取色器 -->
+  <section class="card" id="picker">
+    <div class="sec-head">
+      <div class="num">08</div>
+      <div>
+        <h2>屏幕取色器</h2>
+        <p>按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>，跟随鼠标取色。</p>
+      </div>
+    </div>
+
+    <ul>
+      <li>窗口跟随鼠标显示放大预览，以及当前颜色的 HEX 值和 RGB 值。</li>
+      <li>单击鼠标（或按 <kbd>Enter</kbd> / <kbd>Space</kbd>）复制 HEX 值（如 <code>#FF3C3C</code>）并退出。</li>
+      <li>只按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 可复制 HEX 而不退出，方便连续取多个颜色。</li>
+      <li>按 <kbd>Esc</kbd> 退出取色器。</li>
+    </ul>
+  </section>
+
+  <!-- 9. 设置 -->
+  <section class="card" id="settings">
+    <div class="sec-head">
+      <div class="num">09</div>
+      <div>
+        <h2>设置</h2>
+        <p>右键托盘图标 →「设置」。</p>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th style="width:30%">项目</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>截图保存路径</td><td>所有自动保存的截图都放在这里，可点「浏览」更换。</td></tr>
+        <tr><td>全屏截图自动保存</td><td>勾选则全屏截图自动落盘；取消则只复制到剪贴板。</td></tr>
+        <tr><td>快捷键设置</td><td>在对应输入框内直接按下想要的组合键即可；按 <kbd>Backspace</kbd> 或 <kbd>Delete</kbd> 清除该快捷键。</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>快捷键规则：</b>组合中必须包含 <kbd>Ctrl</kbd>、<kbd>Alt</kbd>、<kbd>Win</kbd> 之一，仅用 Shift 的组合不会被接受（避免影响正常打字）。设置保存后立即生效。
+    </div>
+
+    <p>配置文件保存在：<code>%APPDATA%\QuickSnap\config.ini</code>。</p>
+
+    <h3>关于与版本信息</h3>
+    <table>
+      <thead><tr><th style="width:26%">项目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>版本</td><td>v1.0.0</td></tr>
+        <tr><td>开发者</td><td>大漠行者</td></tr>
+        <tr><td>发布日期</td><td>2026.12.13-南京大屠杀89周年</td></tr>
+        <tr><td>查看方式</td><td>右键托盘图标 →「关于 QuickSnap」；鼠标悬停托盘图标也会显示版本号。</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b>文件属性：</b>在资源管理器中右键 <code>QuickSnap.exe</code> →「属性」→「详细信息」，同样可以查看版本、开发者、发布日期与版权信息。
+    </div>
+  </section>
+
+  <!-- 10. 常见问题 -->
+  <section class="card" id="faq">
+    <div class="sec-head">
+      <div class="num">10</div>
+      <div>
+        <h2>常见问题</h2>
+        <p>遇到问题先看这里，多数情况能快速解决。</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>按快捷键没有反应？</summary>
+      <p>先确认程序已在托盘运行（重复双击 exe 不会开出第二个实例）。若仍无反应，多半是该组合被其他软件占用，请到「设置」里换一个组合；注册失败时托盘会弹出冲突提示。</p>
+    </details>
+
+    <details>
+      <summary>文字识别报错或提示缺少 OCR 语言包？</summary>
+      <p>识别用的是 Windows 自带 OCR 引擎，需要在系统中安装对应语言的光学字符识别组件。打开「设置 → 时间和语言 → 语言」，为中文或英文添加「光学字符识别」可选功能后重试。另外，选区过小或文字过于模糊也会导致识别不到，放大选区通常能改善。</p>
+    </details>
+
+    <details>
+      <summary>翻译一直失败？</summary>
+      <p>翻译功能需要联网，且只发送识别出的文字。请检查网络是否正常；如果提示服务不可用，稍后点「重试」。若选区中根本没有文字，状态栏会提示「未识别到文字」。</p>
+    </details>
+
+    <details>
+      <summary>截图没有保存到指定位置？</summary>
+      <p>到「设置」确认保存路径存在且当前账户有写入权限。保存失败时截图仍会复制到剪贴板，可手动粘贴保存；改好路径后重新截图即可。</p>
+    </details>
+
+    <details>
+      <summary>滚动长截图出现重复、接缝或只截了一屏？</summary>
+      <p>常见原因是选区里包含了固定不动的元素（悬浮按钮、置顶导航、滚动条），或页面仍在加载、带动画。请避开这些元素、等内容稳定后再截，并保持目标窗口在截取过程中可见。程序会等待画面静止后再采集每一屏。</p>
+    </details>
+
+    <details>
+      <summary>托盘图标找不到了，或想开机自启？</summary>
+      <p>点击任务栏右下角的「^」展开隐藏图标，可把 QuickSnap 图标拖到任务栏常驻。程序未内置开机自启，如需自启，可在 <code>shell:startup</code> 文件夹中放入 QuickSnap.exe 的快捷方式。</p>
+    </details>
+
+    <details>
+      <summary>怎么查看版本和开发者信息？</summary>
+      <p>右键托盘图标 →「关于 QuickSnap」，弹窗会显示版本 v1.0.0、开发者「大漠行者」和发布日期「2026.12.13-南京大屠杀89周年」。也可以在资源管理器中右键 QuickSnap.exe →「属性」→「详细信息」查看同样的内容。</p>
+    </details>
+
+    <details>
+      <summary>如何彻底删除？</summary>
+      <p>右键托盘图标 →「退出」，然后删除 QuickSnap.exe。如需一并清理设置，再删除 <code>%APPDATA%\QuickSnap</code> 文件夹即可。</p>
+    </details>
+  </section>
+
+  <footer>
+    QuickSnap 用户手册 · v1.0.0<br>
+    开发者：大漠行者　·　发布日期：2026.12.13-南京大屠杀89周年<br>
+    本手册依据当前版本的实际功能整理，若界面有更新，请以程序为准。<br>
+    重新编译：双击 <b>build.cmd</b>（仅需 Windows 自带的 .NET Framework）。
+  </footer>
+
+</div>
+</body>
+</html>
