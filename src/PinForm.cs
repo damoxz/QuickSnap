@@ -359,6 +359,7 @@ namespace QuickSnap
             PinForm f = new PinForm(bmp, screenRect, baseName);
             Pins.Add(f);
             f.Show();
+            EscapeService.Refresh();
         }
 
         public static void CloseAll()
@@ -369,11 +370,29 @@ namespace QuickSnap
                 try { f.Close(); } catch { }
             }
             Pins.Clear();
+            EscapeService.Refresh();
         }
 
         internal static void Remove(PinForm f)
         {
             Pins.Remove(f);
+            EscapeService.Refresh();
+        }
+
+        // 鼠标指向的那张贴图（供全局 ESC 快速关闭）
+        public static PinForm PinUnderCursor()
+        {
+            if (Pins.Count == 0) return null;
+            Point c = Cursor.Position;
+            IntPtr h = Native.WindowFromPoint(new Native.POINT { X = c.X, Y = c.Y });
+            if (h == IntPtr.Zero) return null;
+            IntPtr root = Native.GetAncestor(h, Native.GA_ROOT);
+            foreach (PinForm p in Pins)
+            {
+                if (p == null || p.IsDisposed) continue;
+                if (p.Handle == h || p.Handle == root) return p;
+            }
+            return null;
         }
 
         private static void EnsureHook()

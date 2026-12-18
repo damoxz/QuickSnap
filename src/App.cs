@@ -36,7 +36,7 @@ namespace QuickSnap
         // 热键 ID 与 3.4.2 一一对应
         private const int ID_REGION = 1, ID_FULL = 2, ID_SCROLL = 3, ID_PICKER = 4,
                           ID_WINDOW = 5, ID_TOPMOST = 6, ID_RECORD = 7, ID_MAGNIFIER = 8, ID_PIN = 9,
-                          ID_MAGNIFIER_CLOSE = 10;
+                          ID_MAGNIFIER_CLOSE = 10, ID_ESC = 11;
 
         private const string FilterImage = "PNG 图片|*.png|JPG 图片|*.jpg|BMP 图片|*.bmp";
 
@@ -47,10 +47,10 @@ namespace QuickSnap
         public static string DecorateTitle = "";
 
         // 程序信息（显示在托盘提示与「关于」窗口）
-        public const string AppVersion = "1.1.1";
+        public const string AppVersion = "26.12.18.1";
         public const string AppName = "涛哥工具箱";
         public const string AppAuthor = "大漠行者";
-        public const string AppReleaseDate = "2026.12.17";
+        public const string AppReleaseDate = "2026.12.18";
 
         [STAThread]
         private static void Main()
@@ -285,6 +285,16 @@ namespace QuickSnap
             Native.UnregisterHotKey(_hotkeyWnd.Handle, ID_MAGNIFIER);
             Native.UnregisterHotKey(_hotkeyWnd.Handle, ID_MAGNIFIER_CLOSE);
             Native.UnregisterHotKey(_hotkeyWnd.Handle, ID_PIN);
+            Native.UnregisterHotKey(_hotkeyWnd.Handle, ID_ESC);
+        }
+
+        // 供 EscapeService 动态注册/注销全局 ESC：只在有可退出对象时占用
+        internal static bool SetEscapeHotkey(bool on)
+        {
+            if (_hotkeyWnd == null || _hotkeyWnd.Handle == IntPtr.Zero) return false;
+            if (on) return Native.RegisterHotKey(_hotkeyWnd.Handle, ID_ESC, 0, (uint)Keys.Escape);
+            Native.UnregisterHotKey(_hotkeyWnd.Handle, ID_ESC);
+            return true;
         }
 
         private static void HandleHotkey(int id)
@@ -301,6 +311,7 @@ namespace QuickSnap
                 case ID_MAGNIFIER: MagnifierForm.Toggle(_config); break;
                 case ID_MAGNIFIER_CLOSE: MagnifierForm.CloseIfOpen(); break;
                 case ID_PIN: DoPinWindow(); break;
+                case ID_ESC: EscapeService.Handle(); break;
             }
         }
 

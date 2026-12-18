@@ -75,30 +75,64 @@ namespace QuickSnap
                 return false;
             }
 
-            long style = Native.GetWindowLongPtr(target, Native.GWL_EXSTYLE);
-            bool isTopMost = (style & Native.WS_EX_TOPMOST) != 0;
-            bool ok = Native.SetWindowPos(target,
-                isTopMost ? Native.HWND_NOTOPMOST : Native.HWND_TOPMOST,
-                0, 0, 0, 0, Native.SWP_NOMOVE | Native.SWP_NOSIZE | Native.SWP_NOACTIVATE);
-            if (!ok)
+            bool isTopMost = IsTopMost(target);
+            if (!ApplyTopMost(target, !isTopMost))
             {
-                App.ShowTip("无法置顶", "目标程序权限更高，无法置顶");
+                App.ShowTip(isTopMost ? "无法取消置顶" : "无法置顶",
+                    "目标程序权限更高，无法操作该窗口");
                 return false;
             }
+            return !isTopMost;
+        }
 
-            if (isTopMost)
-            {
-                _topmost.Remove(target);
-                App.ShowTip("已取消置顶", WindowTitle(target));
-            }
-            else
+        // 全局 ESC：取消鼠标所指窗口的置顶（仅限本工具置顶过的窗口）
+        public static void CancelTopMost(IntPtr h)
+        {
+            if (h == IntPtr.Zero) return;
+            if (!Native.IsWindow(h)) { _topmost.Remove(h); EscapeService.Refresh(); return; }
+            ApplyTopMost(h, false);
+        }
+
+        // 鼠标指向的、由本工具置顶的窗口（供全局 ESC 取消置顶）
+        public static IntPtr PinnedUnderCursor()
+        {
+            if (_topmost.Count == 0) return IntPtr.Zero;
+            Point c = Cursor.Position;
+            IntPtr h = Native.WindowFromPoint(new Native.POINT { X = c.X, Y = c.Y });
+            if (h == IntPtr.Zero) return IntPtr.Zero;
+            h = Native.GetAncestor(h, Native.GA_ROOT);
+            if (h == IntPtr.Zero) return IntPtr.Zero;
+            foreach (IntPtr p in _topmost)
+                if (p == h && Native.IsWindow(p)) return h;
+            return IntPtr.Zero;
+        }
+
+        private static bool IsTopMost(IntPtr h)
+        {
+            long style = Native.GetWindowLongPtr(h, Native.GWL_EXSTYLE);
+            return (style & Native.WS_EX_TOPMOST) != 0;
+        }
+
+        // 设置/取消置顶，并维护置顶列表、提示与 ESC 热键状态
+        private static bool ApplyTopMost(IntPtr target, bool on)
+        {
+            bool ok = Native.SetWindowPos(target,
+                on ? Native.HWND_TOPMOST : Native.HWND_NOTOPMOST,
+                0, 0, 0, 0, Native.SWP_NOMOVE | Native.SWP_NOSIZE | Native.SWP_NOACTIVATE);
+            if (!ok) return false;
+            if (on)
             {
                 if (!_topmost.Contains(target)) _topmost.Add(target);
                 App.ShowTip("已置顶", WindowTitle(target));
             }
-
+            else
+            {
+                _topmost.Remove(target);
+                App.ShowTip("已取消置顶", WindowTitle(target));
+            }
             try { BorderHintForm.ShowHint(WindowBounds(target)); } catch { }
-            return !isTopMost;
+            EscapeService.Refresh();
+            return true;
         }
 
         // 当前仍处于置顶（由本工具置顶）的窗口数，供托盘菜单判断可用状态
@@ -128,6 +162,7 @@ namespace QuickSnap
                 }
                 catch { }
             }
+            EscapeService.Refresh();
         }
 
         private static bool CacheValid()

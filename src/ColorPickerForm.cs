@@ -15,6 +15,10 @@ namespace QuickSnap
         private const int MagSize = 150;
         private const int Grab = 24;
 
+        // 当前打开的取色窗口：ESC 由 EscapeService 统一调度（全局 ESC）
+        private static ColorPickerForm _active;
+        internal static bool IsOpen { get { return _active != null; } }
+
         public static void Run()
         {
             using (ColorPickerForm f = new ColorPickerForm()) f.ShowDialog();
@@ -63,14 +67,46 @@ namespace QuickSnap
         {
             base.OnShown(e);
             UpdateView();
+            // 取色窗口通常不持有焦点，ESC 交给 EscapeService 全局处理
+            _active = this;
+            EscapeService.Refresh();
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (_timer != null) _timer.Stop();
+            base.OnFormClosing(e);
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            if (_active == this) _active = null;
+            base.OnFormClosed(e);
+            EscapeService.Refresh();
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
-            if (e.KeyCode == Keys.Escape) Close();
+            if (e.KeyCode == Keys.Escape) Cancel();
             else if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) Pick();
             else if (e.Control && e.KeyCode == Keys.C) CopyHex();
+        }
+
+        // 取消取色：不写入剪贴板，直接关闭
+        internal void Cancel()
+        {
+            _timer.Stop();
+            Close();
+        }
+
+        // 供全局 ESC 调用：关闭当前打开的取色器
+        internal static bool TryCancelActive()
+        {
+            ColorPickerForm f = _active;
+            if (f == null || f.IsDisposed) return false;
+            f.Cancel();
+            return true;
         }
 
         private void UpdateView()
